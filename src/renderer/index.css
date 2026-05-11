@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+:root {
+  --sidebar-width: 260px;
+}
+
+/* ====== Dark theme (default) ====== */
+:root {
+  --color-bg-base: #09090b;
+  --color-bg-raised: #18181b;
+  --color-bg-card: #18181b;
+  --color-bg-input: #27272a;
+  --color-bg-hover: #27272a;
+  --color-bg-active: #3f3f46;
+
+  --color-border: #27272a;
+  --color-border-light: #3f3f46;
+
+  --color-text-primary: #fafafa;
+  --color-text-secondary: #a1a1aa;
+  --color-text-muted: #71717a;
+  --color-text-dim: #52525b;
+
+  --color-accent: #d97706;
+  --color-accent-hover: #f59e0b;
+  --color-success: #10b981;
+  --color-error: #ef4444;
+  --color-warning: #f59e0b;
+
+  color-scheme: dark;
+}
+
+/* ====== Light theme ====== */
+.light {
+  --color-bg-base: #fafafa;
+  --color-bg-raised: #ffffff;
+  --color-bg-card: #ffffff;
+  --color-bg-input: #f4f4f5;
+  --color-bg-hover: #f4f4f5;
+  --color-bg-active: #e4e4e7;
+
+  --color-border: #e4e4e7;
+  --color-border-light: #d4d4d8;
+
+  --color-text-primary: #18181b;
+  --color-text-secondary: #52525b;
+  --color-text-muted: #71717a;
+  --color-text-dim: #a1a1aa;
+
+  color-scheme: light;
+}
+
+/* ====== Utility classes ====== */
+.bg-base { background-color: var(--color-bg-base); }
+.bg-raised { background-color: var(--color-bg-raised); }
+.bg-card { background-color: var(--color-bg-card); }
+.bg-input { background-color: var(--color-bg-input); }
+.bg-hover { background-color: var(--color-bg-hover); }
+.bg-active { background-color: var(--color-bg-active); }
+
+.text-primary { color: var(--color-text-primary); }
+.text-secondary { color: var(--color-text-secondary); }
+.text-muted { color: var(--color-text-muted); }
+.text-dim { color: var(--color-text-dim); }
+
+.border-theme { border-color: var(--color-border); }
+.border-theme-light { border-color: var(--color-border-light); }
+
+/* ====== Scrollbars ====== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-bg-active);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-dim);
+}
+
+/* ====== Markdown ====== */
+.prose pre {
+  background: var(--color-bg-input);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 1rem;
+  overflow-x: auto;
+}
+.prose code {
+  background: var(--color-bg-input);
+  padding: 0.125rem 0.375rem;
+  border-radius: 4px;
+  font-size: 0.875em;
+}
+.prose pre code {
+  background: transparent;
+  padding: 0;
+}
+code::before,
+code::after {
+  content: none;
+}

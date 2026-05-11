@@ -1,0 +1,38 @@
+{
+  "$schema": "https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json",
+  "appId": "com.mcp-workbench.app",
+  "productName": "MCP Workbench",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "dist/**/*",
+    "!dist/**/*.map"
+  ],
+  "extraResources": [
+    {
+      "from": "../mcp-server",
+      "to": "mcp-server",
+      "filter": [
+        "dist/**/*",
+        "package.json",
+        "node_modules/**/*"
+      ]
+    },
+    {
+      "from": "../src",
+      "to": "src"
+    }
+  ],
+  "mac": {
+    "target": ["dmg", "zip"],
+    "category": "public.app-category.developer-tools"
+  },
+  "win": {
+    "target": ["nsis", "zip"]
+  },
+  "linux": {
+    "target": ["AppImage", "deb"],
+    "category": "Development"
+  }
+}
